@@ -389,3 +389,14 @@ Recommended Declaration:
 [MethodImpl(MethodImplOptions.NoInlining)]
 public void ExtraSettingsAPI_ResetSplitSetting(string settingName) { }
 ```
+
+## void CheckSettingVisibility()
+This function rechecks the visibility of all your mod's settings.
+
+Note: Setting visibility is rechecked when the settings are opened so you'll only need to use this if you have settings with "custom" visibility behaviours that can change while the settings menu is open.
+
+Recommended Declaration:
+```cs
+[MethodImpl(MethodImplOptions.NoInlining)]
+public void ExtraSettingsAPI_CheckSettingVisibility() { }
+```
