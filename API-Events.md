@@ -73,4 +73,4 @@ This event occurs when a "custom" display slider's value is changed.
 
 This event is recommended to return a string value. If a non-string is returned, `ToString` will be used to get a string from the object
 
-The first parameter is the name of the setting that has changed. The second parameter is a float that is the new value of the slider.
+The first parameter is the name of the setting that has changed. The second parameter is a float that is the new (not rounded) value of the slider.
