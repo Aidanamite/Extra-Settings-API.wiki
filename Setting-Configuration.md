@@ -52,6 +52,7 @@ Optional fields:
 * `member` (string): This is the name of the field or property of your mod's settings class that the setting's value should be automatically stored to. This means that any time the setting's value is changed by the player, the member will be given the new value. For most purposes, this removes the need to "get" the values manually. If the specified member is a property, it _must_ have a setter. The member can have any access modifiers (`private`, `protected`, `internal`, `public` and/or `static`). The acceptable types for the member differ between setting types, you should check the specific setting information for allowed member types.
 * `memberRealtime` (bool): This controls if the setting should regularly check for changes to the member's value and update the setting's value accordingly. If enabled, this should effectively keep the member and the setting "in sync" without you needing to run any code yourself to get or set the value in the settings.
 * `memberFallback` (any): This is a "parse fallback" value. In cases where a setting's value needs to be parsed to the member's type, the member is set to this value if the parse fails. If not specified, member is not changed on parse fail.
+* `dontSave` (bool): If this is set to `true` the setting will not save its value. If not specified or set to any other value, setting will be saved as normal.
 
 # Setting Types
 ## Checkbox
