@@ -94,7 +94,7 @@ void ExtraSettingsAPI_SettingsCreate()
 ## CreateDynamicSettings()
 This event occurs during the initialization of the mod's settings.
 
-The return value can be null or an `IEnumerable<>` of json formatted `string` or `JSONObject`. this can be in the form of and array, list or other enumerable type
+The return value can be null or an `IEnumerable<>` of `JSONObject`s, `JObject`s or json formatted `string`s. this can be in the form of an array, list or other enumerable type
 
 The values returned by this function are appended to the end of your settings. This is currently the only way to programmatically generate settings.
 
