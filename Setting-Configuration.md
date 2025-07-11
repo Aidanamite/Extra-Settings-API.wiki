@@ -38,7 +38,7 @@ Required fields:
 * `type` (string): This is the type of the setting. Type names are case-insensitive
 
 Optional fields:
-* `text` (string): This is the name/text shown to the player in the settings. If not specified, will use the value of `name` for the display
+* `text` (string): This is the name/text shown to the player in the settings. If not specified, will use the value of `name` for the display.
 * `access` (string): This controls the visibility and save behaviour of the setting. Access mode is case-insensitive. If not specified, will default to `both`. The available options are:
   * `both`: Visible at all times. Saved globally
   * `mainmenu`: Only visible on the main menu (not in world). Saved globally
@@ -50,13 +50,14 @@ Optional fields:
   * `splitcustom`: Only visible when approved by the [`HandleSettingVisibility`](https://github.com/Aidanamite/Extra-Settings-API/wiki/API-Events#handlesettingvisiblestringbool) event. Saved globally _and_ per-world (only saved per-world if the value has been changed from the global value)
   * `splitstrong`: Visible at all times. Saved globally _and_ per-world
   * `splitstrongcustom`: Only visible when approved by the [`HandleSettingVisibility`](https://github.com/Aidanamite/Extra-Settings-API/wiki/API-Events#handlesettingvisiblestringbool) event. Saved globally _and_ per-world
-* `section` (string): This can be used to make a setting a child of a Section setting meaning it can only be visible if the section specified is visible and expanded. This should be set to the name of the target section. If not specified the setting will not be parented to any section
+* `section` (string): This can be used to make a setting a child of a Section setting meaning it can only be visible if the section specified is visible and expanded. This should be set to the name of the target section. If not specified the setting will not be parented to any section.
 * `member` (string): This is the name of the field or property of your mod's settings class that the setting's value should be automatically stored to. This means that any time the setting's value is changed by the player, the member will be given the new value. For most purposes, this removes the need to "get" the values manually. If the specified member is a property, it _must_ have a setter. The member can have any access modifiers (`private`, `protected`, `internal`, `public` and/or `static`). The acceptable types for the member differ between setting types, you should check the specific setting information for allowed member types.
 * `memberRealtime` (bool): This controls if the setting should regularly check for changes to the member's value and update the setting's value accordingly. If enabled, this should effectively keep the member and the setting "in sync" without you needing to run any code yourself to get or set the value in the settings.
 * `memberFallback` (any): This is a "parse fallback" value. In cases where a setting's value needs to be parsed to the member's type, the member is set to this value if the parse fails. If not specified, member is not changed on parse fail.
 * `dontSave` (bool): If this is set to `true` the setting will not save its value. If not specified or set to any other value, setting will be saved as normal.
 * `resetButton` (bool): If this is set to `true` the setting will have an additional dedicated "reset button" on it. This button will change the setting back to its default value.
 * `resetSplitButton` (bool): If this is set to `true` the setting will have an additional dedicated "revert button" on it. This option is only available is you're using one of the `split` or `splitstrong` options. This button will change the setting back to its global value. This button will only be visible in-world.
+* `tooltip` (string or array of strings): This can be used to add some tooltip text to the setting, like a description of how the setting works or what it does, that will appear when the user hovers the mouse over the setting's name label. If this value is specified as an array, each item of the array will be on a new line. Tooltips can use [Rich Text](https://docs.unity3d.com/2019.1/Documentation/Manual/StyledText.html)
 
 # Setting Types
 ## Checkbox
@@ -132,7 +133,8 @@ Example:
   "type": "combobox",
   "text": "Combobox thingy",
   "values": [ "first", "second", "third" ]
-  "default": "second"
+  "default": "second",
+  "tooltip": "feel free to pick an option. They each do... <i>something</i>"
 }
 ```
 ## Keybind
@@ -178,7 +180,13 @@ Example:
   "text": "Something hexidecimal",
   "default": "0ab15F",
   "mode": "Alphanumeric",
-  "max": 8
+  "max": 8,
+  "tooltip": [
+    "this setting is nonsense. lol.",
+    "this is the second line of the tip.",
+    "",
+    "this is the forth line 'cause why not."
+  ]
 }
 ```
 ## Data
