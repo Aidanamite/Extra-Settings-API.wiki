@@ -1,5 +1,3 @@
-# THIS WIKI IS A WIP
-
 This page details the possible implementations of the Extra Settings API in your own mods.
 
 There are 3 main categories of features. Calls, Events and Configuration. Plus some miscellaneous fields.
