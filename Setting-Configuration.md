@@ -90,6 +90,11 @@ Optional Fields:
     * `number`: Displays the value as is.
     * `percent`: Diplays the value in the form of a percentage (1 = 100%, 0.5 = 50%). Note: if `percent` is used, the decimal rounding is increased by 2 (rounding of 0 will round to the nearest 1% (0.01), 1 will round to the nearest 0.1% (0.001)) and the default `max` is 1 instead of 100
     * `custom`: Display is controlled by the [`HandleSliderText`](https://github.com/Aidanamite/Extra-Settings-API/wiki/API-Events#handleslidertextstringfloat) event
+  * `roundMode` (string): This is how the slider's value should handle rounding. If not specified, will default to `nearest`. Can be one of the following (case insensitive):
+    * `lowest` or `floor`: Always round down.
+    * `nearest` or `round`: Round up or down to the nearest rounded value.
+    * `highest` or `ceiling`: Always round up.
+  * `format` (string): This can be used to specify a custom format string (see [Custom Numeric Format Strings](https://learn.microsoft.com/en-us/dotnet/standard/base-types/custom-numeric-format-strings) for details) to use instead of the default slider value formatting. If not specified, the value format will be determined by the other `range` properties. If you're using `custom` display type, this value is ignored.
 * `default` (number): The default value for the slider. If not specified, will default to the member's value, if there isn't a member, will default to `0`. Default value will be clamped within the range of the slider
 * `memberRound` (bool): This controls if the value stored to the member should have the display rounding applied. If not specified, will default to false
 
